@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Reveal } from "@/components/ui/Reveal";
+import { asset } from "@/lib/asset";
 import { site } from "@/content/site";
 
 /* Grid position of each tile, in content order. The first is the large one. */
@@ -23,7 +24,7 @@ export function Services() {
           {items.map((s, i) => (
             <article key={s.name} className={`flex flex-col overflow-hidden rounded-tile bg-mist ${layout[i].tile}`}>
               <div className={`relative grow ${layout[i].image}`}>
-                <Image src={s.image} alt={s.alt} fill sizes={layout[i].sizes} className="object-cover" />
+                <Image src={asset(s.image)} alt={s.alt} fill sizes={layout[i].sizes} className="object-cover" />
               </div>
               <div className="p-7 lg:p-8">
                 <h3 className="text-title">{s.name}</h3>

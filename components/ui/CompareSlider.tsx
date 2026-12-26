@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { asset } from "@/lib/asset";
 import { useRef, type KeyboardEvent, type PointerEvent } from "react";
 
 type Props = {
@@ -56,9 +57,9 @@ export function CompareSlider(p: Props) {
       className="relative aspect-square cursor-ew-resize touch-pan-y overflow-hidden rounded-tile bg-white select-none sm:aspect-[16/10] lg:aspect-[16/9]"
       style={{ "--cut": "50%" } as React.CSSProperties}
     >
-      <Image src={p.after} alt={p.afterAlt} fill sizes="(min-width: 1200px) 1200px, 100vw" className="object-cover" draggable={false} />
+      <Image src={asset(p.after)} alt={p.afterAlt} fill sizes="(min-width: 1200px) 1200px, 100vw" className="object-cover" draggable={false} />
       <div className="absolute inset-0 bg-white [clip-path:inset(0_calc(100%-var(--cut))_0_0)]">
-        <Image src={p.before} alt={p.beforeAlt} fill sizes="(min-width: 1200px) 1200px, 100vw" className="object-cover" draggable={false} />
+        <Image src={asset(p.before)} alt={p.beforeAlt} fill sizes="(min-width: 1200px) 1200px, 100vw" className="object-cover" draggable={false} />
       </div>
       <span className="absolute bottom-5 left-6 text-small font-semibold">{p.beforeLabel}</span>
       <span className="absolute right-6 bottom-5 text-small font-semibold">{p.afterLabel}</span>

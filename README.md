@@ -49,3 +49,8 @@ When it is live, change `quote.done` in `content/site.ts`, which tells visitors 
 
 Push to a Git repository and import it at vercel.com/new. No settings are needed. For a custom domain, set
 `NEXT_PUBLIC_SITE_URL` (for example `https://example.co.uk`) so the share image and canonical links use it.
+
+## GitHub Pages
+
+`.github/workflows/pages.yml` publishes every push to `main`. It needs Settings > Pages > Source set to
+"GitHub Actions" once. The workflow sets `NEXT_PUBLIC_BASE_PATH`, which switches the build to a static export.

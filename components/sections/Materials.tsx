@@ -7,6 +7,7 @@ import { createSceneState, touch, views } from "@/components/three/scene";
 import { HouseStill } from "@/components/ui/HouseStill";
 import { Reveal } from "@/components/ui/Reveal";
 import { site, type RoofMaterial } from "@/content/site";
+import { asset } from "@/lib/asset";
 import { gsap, hasWebGL, isLowPower, prefersReducedMotion } from "@/lib/motion";
 
 const HouseCanvas = dynamic(() => import("@/components/three/HouseCanvas"), { ssr: false });
@@ -125,7 +126,7 @@ export function Materials() {
                   onChange={() => setFinish(i.id)} className="peer sr-only"
                 />
                 <span className="block size-16 rounded-full border-2 border-transparent p-1 transition-colors peer-checked:border-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-accent">
-                  <Image src={i.swatch} alt="" width={112} height={112} className="size-full rounded-full object-cover" />
+                  <Image src={asset(i.swatch)} alt="" width={112} height={112} className="size-full rounded-full object-cover" />
                 </span>
                 <span className="sr-only">{i.name}</span>
               </label>

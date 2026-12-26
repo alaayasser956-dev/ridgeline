@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import type { View } from "@/components/three/scene";
 
 const BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
@@ -23,7 +24,7 @@ export function HouseStill({
   const img = (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={media ? BLANK : src}
+      src={media ? BLANK : asset(src)}
       alt={alt}
       width={box[0] * 100}
       height={box[1] * 100}
@@ -42,7 +43,7 @@ export function HouseStill({
   if (!media) return img;
   return (
     <picture>
-      <source media={media} srcSet={src} />
+      <source media={media} srcSet={asset(src)} />
       {img}
     </picture>
   );
